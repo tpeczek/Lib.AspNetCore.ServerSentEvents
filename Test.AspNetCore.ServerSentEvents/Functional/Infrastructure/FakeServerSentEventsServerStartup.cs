@@ -40,4 +40,18 @@ namespace Test.AspNetCore.ServerSentEvents.Functional.Infrastructure
         }
 #endif
     }
+
+    internal class DummyServerSentEventsServerStartup : FakeServerSentEventsServerStartup
+    {
+        public DummyServerSentEventsServerStartup(IConfiguration configuration) : base(configuration)
+        { }
+
+        protected override Action<ServerSentEventsServiceOptions<ServerSentEventsService>> ConfigureServerSentEventsOption
+        {
+            get
+            {
+                return options => { };
+            }
+        }
+    }
 }
