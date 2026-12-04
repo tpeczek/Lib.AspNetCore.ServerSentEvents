@@ -96,6 +96,11 @@ namespace Lib.AspNetCore.ServerSentEvents
 
                 await context.Response.AcceptAsync(_serverSentEventsOptions.OnPrepareAccept);
 
+                if (HttpMethods.IsHead(context.Request.Method))
+                {
+                    return;
+                }
+
                 ServerSentEventsClient client = new ServerSentEventsClient(clientId, context, _clientDisconnectServicesAvailable);
 
                 if (_serverSentEventsService.ReconnectInterval.HasValue)
