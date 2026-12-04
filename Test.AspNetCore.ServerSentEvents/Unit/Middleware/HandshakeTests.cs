@@ -98,7 +98,6 @@ namespace Test.AspNetCore.ServerSentEvents.Unit.Middleware
 
             Assert.Null(context.Response.ContentType);
         }
-        
         #endregion
     }
 }

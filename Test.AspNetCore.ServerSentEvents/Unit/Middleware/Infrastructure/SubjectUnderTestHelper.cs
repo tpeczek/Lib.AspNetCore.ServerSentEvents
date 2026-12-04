@@ -42,11 +42,14 @@ namespace Test.AspNetCore.ServerSentEvents.Unit.Middleware.Infrastructure
         }
 
         internal static HttpContext PrepareHttpContext(
+            string requestMethod = null,
             string acceptHeaderValue = SSE_CONTENT_TYPE,
             IHttpRequestLifetimeFeature httpRequestLifetimeFeature = null,
             IAuthenticationService authenticationService = null)
         {
             HttpContext context = new DefaultHttpContext();
+
+            context.Request.Method = requestMethod ?? HttpMethods.Get;
 
             if (acceptHeaderValue != null)
             {
