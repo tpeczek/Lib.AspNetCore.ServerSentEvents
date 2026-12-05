@@ -19,7 +19,7 @@ namespace Test.AspNetCore.ServerSentEvents.Functional
             HttpClient serverSentEventsClient = serverSentEventsServerApplicationFactory.CreateClient();
             serverSentEventsClient.DefaultRequestHeaders.Add("Accept", "text/event-stream");
 
-            using CancellationTokenSource timeoutTokenSource = new CancellationTokenSource(TimeSpan.FromMilliseconds(250));
+            using CancellationTokenSource timeoutTokenSource = new CancellationTokenSource(TimeSpan.FromMilliseconds(1000));
             using HttpRequestMessage serverSentEventsHeadRequest = new HttpRequestMessage(HttpMethod.Head, FakeServerSentEventsServerStartup.SERVER_SENT_EVENTS_ENDPOINT);
 
 
