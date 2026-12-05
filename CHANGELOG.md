@@ -1,3 +1,6 @@
+## Lib.AspNetCore.ServerSentEvents 9.2.0
+- Added proper handling for HEAD request method
+
 ## Lib.AspNetCore.ServerSentEvents 9.1.0
 - Added support for removing clients from groups (thanks to @Mr-Yavar)
 
